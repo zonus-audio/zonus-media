@@ -1,0 +1,26 @@
+[package]
+name = "zonus-media"
+description = "Zonus media: decoding, peaks, resampling, time-stretch and tempo detection."
+license = "GPL-3.0-only"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+repository.workspace = true
+build = "build.rs"
+
+[dependencies]
+realfft = "3.5"
+rubato = "5.0.1"
+# WAV is zonus-wav's; symphonia decodes the compressed and other formats an import accepts.
+symphonia = { version = "0.6.1", default-features = false, features = ["opt-simd", "flac", "mp3", "ogg", "vorbis", "aiff", "pcm", "alac", "aac", "isomp4"] }
+zonus-wav = { path = "../zonus-wav" }
+
+
+[build-dependencies]
+cc = "1.2"
+bindgen = { version = "0.73.2", optional = true, default-features = false, features = ["runtime"] }
+
+[features]
+# Regenerate src/stretch/ffi.rs from Rubber Band's C header (needs libclang). The committed file is
+# what a normal build uses: the C API is plain C and the same on every target.
+regenerate-bindings = ["dep:bindgen"]
